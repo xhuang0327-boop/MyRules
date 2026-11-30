@@ -1,1 +1,44 @@
+# 墨云阁
+mobaiemby.site
 
+# 予初EMBY
+DOMAIN-SUFFIX,yusen6.ccwu.cc
+DOMAIN-SUFFIX,yusen.us.ci
+DOMAIN-SUFFIX,yusen.cyou
+DOMAIN-SUFFIX,yusen.cc.cd
+
+# 夏天emby
+# 线路一
+DOMAIN-SUFFIX,cf.maodu.xyz
+# 线路五 六
+DOMAIN-SUFFIX,cfsw.maodu.xyz
+# 线路七 （联通直连可挂梯加速）
+DOMAIN-SUFFIX,cflt.maodu.xyz
+
+# 守候
+# 推荐日美
+DOMAIN-SUFFIX,std.cn2gias.uk
+# 可尝试直连
+DOMAIN-SUFFIX,s2.array2026.cc
+DOMAIN-SUFFIX,s3.array2026.com
+# Lite服 禁直连
+DOMAIN-SUFFIX,lite.cn2gias.uk
+
+# 桃子服
+DOMAIN-SUFFIX,embymv.link
+DOMAIN-SUFFIX,embymv.cc
+
+# YYKX 18禁
+DOMAIN-SUFFIX,yykx.top
+
+# 茶百道
+DOMAIN-SUFFIX,emby.teawaya.com
+DOMAIN-SUFFIX,emby.7s.l.cd
+DOMAIN-SUFFIX,emby.chapanda.site
+
+# 非越
+DOMAIN-SUFFIX,cf.sfcj.org
+DOMAIN-SUFFIX,media.emby.pro
+
+# niubi
+DOMAIN-SUFFIX,ltx.niubi.us.kg
