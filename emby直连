@@ -7,8 +7,6 @@ DOMAIN-SUFFIX,yusen.cc.cd
 # 夏天emby
 # 线路二 （三网直连-挂梯子效果不好）
 DOMAIN-SUFFIX,2024.yingpanfu.top
-IP-CIDR,104.250.151.198/32
-IP-CIDR,107.181.228.246/32
 
 # 墨云阁CF路线
 DOMAIN-SUFFIX,mygcf.mobaiemby.site
