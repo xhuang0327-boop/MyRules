@@ -1,5 +1,11 @@
 name: 策略组与分流（自维护版）
 desc: 策略组、规则集与核心分流；广告拦截整合版与 MyBlockAds 继续引用第三方覆写，不在本文件重复维护
+author: xhuang0327-boop
+homepage: https://github.com/xhuang0327-boop/MyRules
+icon: https://icons.jennie.win/groups/Final.png
+category: 自维护
+date: '2026-12-17'
+version: '1.0.0'
 script:
   shortcuts:
     quic: network == 'udp' and dst_port == 443
