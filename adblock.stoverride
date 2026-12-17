@@ -1,0 +1,13 @@
+name: 去广告（自维护版）
+desc: 规则本体在同仓库 adblock.list，本地只留引用
+
+rule-providers:
+  adblock:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/xhuang0327-boop/MyRules/main/adblock.list
+    interval: 604800
+
+rules:
+  - RULE-SET,adblock,REJECT
