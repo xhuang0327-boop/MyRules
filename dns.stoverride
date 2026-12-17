@@ -1,5 +1,11 @@
 name: DNS 防泄漏（自维护版）
 desc: 国内三家 DoH 并行直连，海外 Cloudflare+Google 经 HK 主力，拦截非局域网 53/853
+author: xhuang0327-boop
+homepage: https://github.com/xhuang0327-boop/MyRules
+icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png
+category: 自维护
+date: '2026-12-17'
+version: '1.0.0'
 dns:
   follow-rule: true
   skip-cert-verify: false
@@ -10,7 +16,7 @@ dns:
   - https://223.6.6.6/dns-query
   proxy-server-nameserver: #!replace
   - https://223.6.6.6/dns-query
-  fallback: #!replace []
+  fallback: [] #!replace
   nameserver-policy: #!replace
     '+.qq.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
     '+.weixin.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
