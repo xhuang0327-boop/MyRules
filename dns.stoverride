@@ -2,7 +2,7 @@ name: DNS 防泄漏（自维护版）
 desc: 国内三家 DoH 并行直连，海外 Cloudflare+Google 经 HK 主力，拦截非局域网 53/853
 author: xhuang0327-boop
 homepage: https://github.com/xhuang0327-boop/MyRules
-icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png
+icon: https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/NextDNS.svg
 category: 自维护
 date: '2026-12-17'
 version: '1.0.0'
