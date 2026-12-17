@@ -1,0 +1,78 @@
+name: DNS 防泄漏（自维护版）
+desc: 国内三家 DoH 并行直连，海外 Cloudflare+Google 经 HK 主力，拦截非局域网 53/853
+dns:
+  follow-rule: true
+  skip-cert-verify: false
+  nameserver: #!replace
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  default-nameserver: #!replace
+  - https://223.6.6.6/dns-query
+  proxy-server-nameserver: #!replace
+  - https://223.6.6.6/dns-query
+  fallback: #!replace []
+  nameserver-policy: #!replace
+    '+.qq.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.weixin.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.qpic.cn': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.qlogo.cn': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.gtimg.cn': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.apple.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.mzstatic.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.cdn-apple.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.aaplimg.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.phobos.apple.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    'hls.itunes.apple.com.mwcname.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    'geosite:cn': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    'geosite:private': system
+  fake-ip-filter: #!replace
+  - +.stun.*.*
+  - +.stun.*.*.*
+  - +.stun.*.*.*.*
+  - +.stun.*.*.*.*.*
+  - '*.n.n.srv.nintendo.net'
+  - +.stun.playstation.net
+  - xbox.*.microsoft.com
+  - xbox.*.*.microsoft.com
+  - '*.*.xboxlive.com'
+  - '*.msftncsi.com'
+  - '*.msftconnecttest.com'
+  - +.lan
+  - +.local
+  - +.push.apple.com
+  - lancache.steamcontent.com
+  - stun.l.google.com
+  - +.prod.cloud.netflix.com
+  - appboot.netflix.com
+  - +.battle.net
+  - +.blzstatic.cn
+  - +.battlenet.com
+  - +.battlenet.com.cn
+  - +.ts.net
+  - tailscale.com
+  - +.tailscale.com
+  - tailscale.net
+  - +.tailscale.net
+hosts:
+  iosapps.itunes.apple.com: hls.itunes.apple.com.mwcname.com
+rules:
+- AND,((DST-PORT,443),(IP-CIDR,223.6.6.6/32,no-resolve)),DIRECT
+- AND,((DST-PORT,443),(IP-CIDR,1.12.12.12/32,no-resolve)),DIRECT
+- AND,((DST-PORT,443),(IP-CIDR,1.1.1.1/32,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR,1.1.1.2/32,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR,1.1.1.3/32,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR,8.8.8.8/32,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR,94.140.14.14/32,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR,94.140.14.15/32,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR,94.140.14.140/32,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR,185.222.222.222/32,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR,45.11.45.11/32,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR,223.5.5.5/32,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR,120.53.53.53/32,no-resolve)),DIRECT
+- AND,((DST-PORT,443),(IP-CIDR6,2606:4700:4700::1111/128,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR6,2606:4700:4700::1112/128,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR6,2606:4700:4700::1113/128,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR6,2001:4860:4860::8888/128,no-resolve)),HK 主力
+- AND,((DST-PORT,443),(IP-CIDR6,2a09::/128,no-resolve)),HK 主力
+- AND,((NOT,((GEOIP,LAN,no-resolve))),(DST-PORT,53)),REJECT
+- AND,((NOT,((GEOIP,LAN,no-resolve))),(DST-PORT,853)),REJECT
