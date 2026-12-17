@@ -55,6 +55,9 @@ dns:
   - +.tailscale.net
 hosts:
   iosapps.itunes.apple.com: hls.itunes.apple.com.mwcname.com
+  8bf71bj7-dc2c.aws-agent.net: 6b305bj0-f5x7.apt-agent.net
+  7d0a2gz0-7a0c.aws-agent.net: 79d52gz8-a3k5.apt-agent.net
+  63182sh8-4d7b.aws-agent.net: 37f36sh0-2fd9.apt-agent.net
 rules:
 - AND,((DST-PORT,443),(IP-CIDR,223.6.6.6/32,no-resolve)),DIRECT
 - AND,((DST-PORT,443),(IP-CIDR,1.12.12.12/32,no-resolve)),DIRECT
