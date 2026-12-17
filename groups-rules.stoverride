@@ -5,7 +5,7 @@ homepage: https://github.com/xhuang0327-boop/MyRules
 icon: https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Stash.svg
 category: 自维护
 date: '2026-12-17'
-version: '1.1.0'
+version: '1.1.1'
 script:
   shortcuts:
     quic: network == 'udp' and dst_port == 443
@@ -138,7 +138,7 @@ proxy-groups: #!replace
   include-all: true
   filter: (?i)^.*(?:(?:🇸🇬|新加坡|狮|獅|Singapore|(?:^|[^A-Za-z])SG(?:[0-9]+)?(?:$|[^A-Za-z]))).*$
   icon: https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/SG.svg
-rule-providers: #!replace
+rule-providers:
   lan-domain:
     type: http
     behavior: domain
