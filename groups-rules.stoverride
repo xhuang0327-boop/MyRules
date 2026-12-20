@@ -5,7 +5,7 @@ homepage: https://github.com/xhuang0327-boop/MyRules
 icon: https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Stash.svg
 category: 自维护
 date: '2026-12-17'
-version: '1.2.0'
+version: '1.1.1'
 script:
   shortcuts:
     quic: network == 'udp' and dst_port == 443
@@ -202,7 +202,21 @@ rule-providers:
     url: https://raw.githubusercontent.com/wenjinliuu/Lane/main/dist/stash/rules/cn-ip-ipcidr.list
     path: ./rulesets/cn-ip-ipcidr.list
     interval: 86400
+  emby直连:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/xhuang0327-boop/MyRules/main/emby直连
+    interval: 86400
+  emby:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/xhuang0327-boop/MyRules/refs/heads/main/emby.list
+    interval: 86400
 rules: #!append
+- RULE-SET,emby直连,DIRECT
+- RULE-SET,emby,低倍率
 - DOMAIN,api.imem.app,Telegram
 - DOMAIN,api.swiftgram.app,Telegram
 - DOMAIN-SUFFIX,cdn-telegram.org,Telegram
