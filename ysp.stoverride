@@ -5,6 +5,7 @@ homepage: https://github.com/xhuang0327-boop/MyRules
 category: 自维护
 date: '2026-12-21'
 version: '1.0.0'
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fc/9f/4d/fc9f4d27-7132-a87f-7b2f-5a52e35b5e48/AppIcon-0-0-1x_U007emarketing-0-5-85-220.png/340x0w.jpg
 
 rule-providers:
   ysp:
