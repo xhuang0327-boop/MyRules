@@ -5,7 +5,7 @@ homepage: https://github.com/xhuang0327-boop/MyRules
 icon: https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/NextDNS.svg
 category: 自维护
 date: '2026-12-17'
-version: '1.1.1'
+version: '1.1.2'
 arguments-version: 1
 arguments:
   egress:
@@ -109,5 +109,6 @@ rules:
 - 'AND,((DST-PORT,443),(IP-CIDR6,2606:4700:4700::1113/128,no-resolve)),${args.egress}'
 - 'AND,((DST-PORT,443),(IP-CIDR6,2001:4860:4860::8888/128,no-resolve)),${args.egress}'
 - 'AND,((DST-PORT,443),(IP-CIDR6,2a09::/128,no-resolve)),${args.egress}'
-- AND,((NOT,((GEOIP,LAN,no-resolve))),(DST-PORT,53)),REJECT
-- AND,((NOT,((GEOIP,LAN,no-resolve))),(DST-PORT,853)),REJECT
+# 测试版 v1.1.2：暂时去掉非局域网 53/853 拦截，验证淘宝聊天是否被这两条规则误伤
+# - AND,((NOT,((GEOIP,LAN,no-resolve))),(DST-PORT,53)),REJECT
+# - AND,((NOT,((GEOIP,LAN,no-resolve))),(DST-PORT,853)),REJECT
