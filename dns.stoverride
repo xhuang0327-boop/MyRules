@@ -5,7 +5,7 @@ homepage: https://github.com/xhuang0327-boop/MyRules
 icon: https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/NextDNS.svg
 category: 自维护
 date: '2026-12-17'
-version: '1.1.4'
+version: '1.1.5'
 arguments-version: 1
 arguments:
   egress:
@@ -45,19 +45,10 @@ dns:
     '+.aaplimg.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
     '+.phobos.apple.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
     'hls.itunes.apple.com.mwcname.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
-    # 淘宝 / 阿里：聊天长连接（ACCS）对解析敏感，显式指定国内 DoH，避免被海外 DNS 解析
-    '+.taobao.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
-    '+.tmall.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
-    '+.alicdn.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
-    '+.alibaba.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
     # 兜底：其余国内域名走国内三家 DoH；局域网/私有域名走系统 DNS
     'geosite:cn': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
     'geosite:private': system
   fake-ip-filter: #!replace
-  - +.taobao.com
-  - +.tmall.com
-  - +.alicdn.com
-  - +.alibaba.com
   - +.stun.*.*
   - +.stun.*.*.*
   - +.stun.*.*.*.*
