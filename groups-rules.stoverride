@@ -4,8 +4,8 @@ author: xhuang0327-boop
 homepage: https://github.com/xhuang0327-boop/MyRules
 icon: https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Stash.svg
 category: 自维护
-date: '2026-12-22'
-version: '1.1.4'
+date: '2026-12-23'
+version: '1.1.6'
 script:
   shortcuts:
     quic: network == 'udp' and dst_port == 443
@@ -175,6 +175,8 @@ rule-providers:
     url: https://raw.githubusercontent.com/xhuang0327-boop/MyRules/refs/heads/main/emby.list
     interval: 86400
 rules: #!append
+# Gary's Club 推流源：订阅与播放走美国节点（公告推荐美国节点；后缀覆盖 tv 等子域名）
+- DOMAIN-SUFFIX,garysclub.us.ci,US 主力
 - RULE-SET,emby直连,DIRECT
 - RULE-SET,emby,低倍率
 - DOMAIN,api.imem.app,Telegram
