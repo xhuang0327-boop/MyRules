@@ -3,6 +3,7 @@ desc: tvOS 专用：Emby / YouTube / APTV 推流，低倍率组（花云实验�
 author: xhuang0327-boop
 homepage: https://github.com/xhuang0327-boop/MyRules
 category: 自维护
+icon: https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/AppleTV.svg
 date: '2026-12-30'
 version: '1.0.0'
 
@@ -53,6 +54,8 @@ dns:
     - +.tailscale.net
 
 hosts:
+  # Apple 下载加速：App Store 下载域名映射到国内 CDN
+  iosapps.itunes.apple.com: hls.itunes.apple.com.mwcname.com
   # 花云节点域名映射（与 iOS 版一致，必须保留）
   8bf71bj7-dc2c.aws-agent.net: 6b305bj0-f5x7.apt-agent.net
   7d0a2gz0-7a0c.aws-agent.net: 79d52gz8-a3k5.apt-agent.net
