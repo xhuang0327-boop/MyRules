@@ -1,0 +1,165 @@
+name: Apple TV 分流（自维护版）
+desc: tvOS 专用：Emby / YouTube / APTV 推流，低倍率组（花云实验性 + 守候 0.20x 备用），含 DNS 防泄漏
+author: xhuang0327-boop
+homepage: https://github.com/xhuang0327-boop/MyRules
+category: 自维护
+date: '2026-12-30'
+version: '1.0.0'
+
+proxy-groups: #!replace
+  # 低倍率：花云实验性节点（港/日/新/美）+ 守候 0.20x 备用，Emby、推流、YouTube 都走它
+  - name: 低倍率
+    type: select
+    use:
+      - 花云
+      - 守候
+    filter: (实验性)|(0\.20)
+  # 兜底：没命中规则的流量，默认走低倍率，也可手动切直连排查
+  - name: Final
+    type: select
+    proxies:
+      - 低倍率
+      - DIRECT
+
+# DNS 防泄漏（与 iOS 版同思路，出口组换成低倍率）
+dns:
+  follow-rule: true
+  skip-cert-verify: false
+  nameserver:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  default-nameserver:
+    - https://223.6.6.6/dns-query
+  proxy-server-nameserver:
+    - https://223.6.6.6/dns-query
+  fallback: []
+  nameserver-policy:
+    # Apple：系统服务、App Store、iCloud 走国内三家 DoH，拿国内 CDN
+    '+.apple.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.mzstatic.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.cdn-apple.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    '+.aaplimg.com': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    # 其余国内域名走国内三家 DoH；局域网/私有域名走系统 DNS
+    'geosite:cn': ["https://223.6.6.6/dns-query", "https://1.12.12.12/dns-query", "https://doh.pub/dns-query"]
+    'geosite:private': system
+  fake-ip-filter:
+    - +.lan
+    - +.local
+    - +.push.apple.com
+    - +.ts.net
+    - tailscale.com
+    - +.tailscale.com
+    - tailscale.net
+    - +.tailscale.net
+
+hosts:
+  # 花云节点域名映射（与 iOS 版一致，必须保留）
+  8bf71bj7-dc2c.aws-agent.net: 6b305bj0-f5x7.apt-agent.net
+  7d0a2gz0-7a0c.aws-agent.net: 79d52gz8-a3k5.apt-agent.net
+  63182sh8-4d7b.aws-agent.net: 37f36sh0-2fd9.apt-agent.net
+
+script:
+  shortcuts:
+    quic: network == 'udp' and dst_port == 443
+
+rule-providers:
+  lan-domain:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/wenjinliuu/Lane/main/dist/stash/rules/lan-domain.list
+    path: ./rulesets/lan-domain.list
+    interval: 86400
+  lan-ipcidr:
+    type: http
+    behavior: ipcidr
+    format: text
+    url: https://raw.githubusercontent.com/wenjinliuu/Lane/main/dist/stash/rules/lan-ipcidr.list
+    path: ./rulesets/lan-ipcidr.list
+    interval: 86400
+  apple-cn-domain:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/wenjinliuu/Lane/main/dist/stash/rules/apple-cn-domain.list
+    path: ./rulesets/apple-cn-domain.list
+    interval: 86400
+  google-domain:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/wenjinliuu/Lane/main/dist/stash/rules/google-domain.list
+    path: ./rulesets/google-domain.list
+    interval: 86400
+  china-domain:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/wenjinliuu/Lane/main/dist/stash/rules/china-domain.list
+    path: ./rulesets/china-domain.list
+    interval: 86400
+  emby直连:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/xhuang0327-boop/MyRules/main/emby直连
+    interval: 86400
+  emby:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/xhuang0327-boop/MyRules/refs/heads/main/emby.list
+    interval: 86400
+  # Gary's Club 推流源播放域名/IP（作者维护，自动更新）
+  gary-iptv:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_clash.yaml
+    path: ./rulesets/gary-iptv.yaml
+    interval: 86400
+  # Cathy 推流源播放域名/IP（作者维护，自动更新）
+  cathy-iptv:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/marcuccilli/cathy/refs/heads/main/cathy_clash.yaml
+    path: ./rulesets/cathy-iptv.yaml
+    interval: 86400
+  # 央视/央视频直连（iOS 上是独立覆写，tvOS 直接并进来）
+  ysp:
+    type: http
+    behavior: classical
+    format: text
+    url: https://garysclub.sharewithyou.dpdns.org/ysp-live/ysp.list
+    interval: 86400
+
+rules:
+  # 海外 DoH 出口走低倍率，国内 DoH 直连；拦截非局域网 53/853 防泄漏
+  - AND,((DST-PORT,443),(IP-CIDR,223.6.6.6/32,no-resolve)),DIRECT
+  - AND,((DST-PORT,443),(IP-CIDR,1.12.12.12/32,no-resolve)),DIRECT
+  - AND,((DST-PORT,443),(IP-CIDR,120.53.53.53/32,no-resolve)),DIRECT
+  - AND,((DST-PORT,443),(IP-CIDR,1.1.1.1/32,no-resolve)),低倍率
+  - AND,((DST-PORT,443),(IP-CIDR,8.8.8.8/32,no-resolve)),低倍率
+  - AND,((NOT,((GEOIP,LAN,no-resolve))),(DST-PORT,53)),REJECT
+  - AND,((NOT,((GEOIP,LAN,no-resolve))),(DST-PORT,853)),REJECT
+  # Emby：直连线路优先，其余走低倍率
+  - RULE-SET,emby直连,DIRECT
+  - RULE-SET,emby,低倍率
+  # APTV 推流：Gary/Cathy 走低倍率，央视/央视频直连
+  - RULE-SET,gary-iptv,低倍率
+  - RULE-SET,cathy-iptv,低倍率
+  - RULE-SET,ysp,DIRECT
+  # YouTube / Google 走低倍率（含 googlevideo 播放域名）
+  - RULE-SET,google-domain,低倍率
+  - DOMAIN-REGEX,^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.googlevideo\.com$,低倍率
+  # 局域网与国内直连
+  - RULE-SET,lan-domain,DIRECT
+  - RULE-SET,lan-ipcidr,DIRECT,no-resolve
+  - DOMAIN-REGEX,^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$,DIRECT
+  - RULE-SET,apple-cn-domain,DIRECT
+  - RULE-SET,china-domain,DIRECT
+  - GEOIP,CN,DIRECT
+  # 代理流量拒绝 QUIC，逼回 TCP（与 iOS 版一致）
+  - SCRIPT,quic,REJECT,no-track
+  - MATCH,Final
